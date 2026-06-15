@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Azerbaijani Dictionary</title>
+<title>Turuz Dictionary</title>
 <style>
   /* ─── Design tokens — Timurid tilework palette ─── */
   :root {
@@ -129,33 +129,121 @@
 
   .btn:hover { border-color: var(--accent); color: var(--accent); }
 
-  .search-opts {
+  /* ─── Azerbaijani letter helper keys ─── */
+  .az-keys {
     display: flex;
-    gap: 16px;
-    margin-top: 10px;
-    align-items: center;
+    gap: 6px;
     flex-wrap: wrap;
+    align-items: center;
+    margin-top: 10px;
   }
 
-  .search-opts label {
+  .az-keys-label {
     font-family: var(--f-ui);
-    font-size: 0.82rem;
+    font-size: 0.78rem;
     color: var(--muted);
+    margin-right: 4px;
+    letter-spacing: 0.03em;
+  }
+
+  .az-key {
+    font-family: var(--f-body);
+    font-size: 1.05rem;
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    background: var(--card-bg);
+    color: var(--headword);
+    cursor: pointer;
+    transition: all 0.12s;
+  }
+
+  .az-key:hover {
+    background: var(--accent);
+    color: var(--paper);
+    border-color: var(--accent);
+  }
+
+  /* ─── Search options ─── */
+  .search-opts {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--rule);
+  }
+
+  .opt-row-top {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+
+  .opt-title {
+    font-family: var(--f-ui);
+    font-size: 0.76rem;
+    color: var(--muted);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .opt-checkbox {
+    font-family: var(--f-ui);
+    font-size: 0.85rem;
+    color: var(--ink);
     cursor: pointer;
     display: flex;
     align-items: center;
-    gap: 5px;
+    gap: 6px;
   }
 
-  .search-opts input[type="radio"] {
-    accent-color: var(--headword);
+  .opt-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px 28px;
   }
+
+  .opt-grid label {
+    font-family: var(--f-ui);
+    font-size: 0.85rem;
+    color: var(--ink);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .search-opts input[type="radio"],
+  .search-opts input[type="checkbox"] {
+    accent-color: var(--accent);
+  }
+
+  .opt-example {
+    color: var(--muted);
+    font-size: 0.88em;
+  }
+
+  /* ─── Symbol legend ─── */
+  .symbol-legend {
+    font-family: var(--f-ui);
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: 12px;
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .symbol-legend .sym-badge { margin-right: 2px; }
 
   .stats-bar {
     font-family: var(--f-ui);
     font-size: 0.78rem;
     color: var(--muted);
-    margin-top: 8px;
+    margin-top: 10px;
     min-height: 1.2em;
     letter-spacing: 0.02em;
   }
@@ -187,7 +275,7 @@
     font-size: 1.2rem;
     font-weight: bold;
     color: var(--headword);
-    margin-bottom: 5px;
+    margin-bottom: 6px;
     letter-spacing: 0.01em;
   }
 
@@ -201,7 +289,6 @@
   .entry-definition {
     font-size: 0.97rem;
     color: var(--ink);
-    line-height: 1.75;
   }
 
   .entry-definition mark {
@@ -211,10 +298,51 @@
     padding: 0 1px;
   }
 
+  /* Definition line layout */
+  .def-line {
+    margin: 3px 0;
+    line-height: 1.7;
+  }
+
+  .def-line.sense-line {
+    margin-top: 10px;
+  }
+
+  .def-line.compound-line {
+    margin-top: 7px;
+    padding-left: 12px;
+    border-left: 2px solid var(--rule);
+    color: var(--muted);
+    font-style: italic;
+    font-size: 0.93em;
+  }
+
+  .def-line.compound-line mark {
+    font-style: normal;
+  }
+
+  /* Etymology symbol badges */
+  .sym-badge {
+    display: inline-block;
+    font-family: var(--f-ui);
+    font-size: 0.7em;
+    font-weight: 700;
+    padding: 1px 5px;
+    border-radius: 3px;
+    margin: 0 2px;
+    cursor: help;
+    vertical-align: 1px;
+    line-height: 1.5;
+  }
+
+  .badge-root    { background: var(--accent);   color: var(--paper); }
+  .badge-derived { background: var(--headword); color: var(--paper); }
+  .badge-shared  { background: var(--rule);     color: var(--ink); }
+
   /* ─── Welcome / empty states ─── */
   .welcome {
     text-align: center;
-    padding: 48px 16px 24px;
+    padding: 40px 16px 24px;
     color: var(--muted);
   }
 
@@ -230,40 +358,6 @@
     font-size: 0.95rem;
     max-width: 480px;
     margin: 0 auto 10px;
-  }
-
-  .welcome .keycaps {
-    display: inline-flex;
-    gap: 6px;
-    flex-wrap: wrap;
-    justify-content: center;
-    margin-top: 18px;
-  }
-
-  .keycap {
-    font-family: var(--f-ui);
-    font-size: 0.85rem;
-    background: var(--card-bg);
-    border: 1px solid var(--rule);
-    border-radius: 4px;
-    padding: 5px 12px;
-    cursor: pointer;
-    color: var(--headword);
-    font-weight: 600;
-    transition: all 0.12s;
-    box-shadow: 0 1px 3px var(--shadow);
-  }
-
-  .keycap:hover {
-    background: var(--accent);
-    color: var(--paper);
-    border-color: var(--accent);
-  }
-
-  .divider-rule {
-    border: none;
-    border-top: 1px solid var(--rule);
-    margin: 28px 0 18px;
   }
 
   /* ─── Load indicator ─── */
@@ -346,15 +440,15 @@
     header { padding: 18px 14px 0; }
     .entry-headword { font-size: 1.05rem; }
     .entry-definition { font-size: 0.92rem; }
-    .search-opts { gap: 10px; }
+    .opt-grid { grid-template-columns: 1fr; }
   }
 </style>
 </head>
 <body>
 
 <header>
-  <div class="site-title">Azerbaijani Dictionary</div>
-  <div class="site-sub">Turuz Sözlügü · Bey Hadi, Təbriz</div>
+  <div class="site-title">Turuz Dictionary</div>
+  <div class="site-sub">Həsən Bəy Hadi — Təbriz</div>
 </header>
 <div class="tile-strip"></div>
 
@@ -371,11 +465,37 @@
     >
     <button class="btn" onclick="clearSearch()">Clear</button>
   </div>
-  <div class="search-opts">
-    <label><input type="radio" name="mode" value="starts" checked> Starts with</label>
-    <label><input type="radio" name="mode" value="contains"> Contains</label>
-    <label><input type="radio" name="mode" value="definition"> In definitions</label>
+
+  <div class="az-keys">
+    <span class="az-keys-label">Letters:</span>
+    <button type="button" class="az-key" data-char="ə">ə</button>
+    <button type="button" class="az-key" data-char="ö">ö</button>
+    <button type="button" class="az-key" data-char="ü">ü</button>
+    <button type="button" class="az-key" data-char="ğ">ğ</button>
+    <button type="button" class="az-key" data-char="ı">ı</button>
+    <button type="button" class="az-key" data-char="ş">ş</button>
+    <button type="button" class="az-key" data-char="ç">ç</button>
   </div>
+
+  <div class="search-opts">
+    <div class="opt-row-top">
+      <span class="opt-title">Search options:</span>
+      <label class="opt-checkbox"><input type="checkbox" id="entryOnly" checked> Search entry words only (not definitions)</label>
+    </div>
+    <div class="opt-grid">
+      <label><input type="radio" name="mode" value="starts" checked> Words beginning with <span class="opt-example">(e.g. abar)</span></label>
+      <label><input type="radio" name="mode" value="exact"> Exact match only <span class="opt-example">(e.g. abarham)</span></label>
+      <label><input type="radio" name="mode" value="ends"> Words ending with <span class="opt-example">(e.g. ham)</span></label>
+      <label><input type="radio" name="mode" value="contains"> Words containing <span class="opt-example">(e.g. arha)</span></label>
+    </div>
+  </div>
+
+  <div class="symbol-legend">
+    <span><span class="sym-badge badge-root">&lt;</span> root word</span>
+    <span><span class="sym-badge badge-derived">&gt;</span> derived from root</span>
+    <span><span class="sym-badge badge-shared">&lt;&gt;</span> shared root</span>
+  </div>
+
   <div class="stats-bar" id="statsBar"></div>
 </div>
 
@@ -384,7 +504,7 @@
 </main>
 
 <footer>
-  Turuz Sözlügü · Bey Hadi (Həsən Bəy Hadi) · Təbriz · 2016 ·
+  Turuz Sözlügü · Həsən Bəy Hadi · Təbriz · 2016 ·
   Free to use for all.
 </footer>
 
@@ -396,6 +516,13 @@ let currentResults = [];
 let displayCount = 50;
 const PAGE_SIZE = 50;
 
+// Etymology symbol meanings
+const SYM_INFO = {
+  '<':  { cls: 'badge-root',    title: 'Shows the root word' },
+  '>':  { cls: 'badge-derived', title: 'Derived from the root' },
+  '<>': { cls: 'badge-shared',  title: 'Shows a shared root with another word' }
+};
+
 // ─── Load dictionary data ─────────────────────────────
 async function loadDict() {
   try {
@@ -405,7 +532,6 @@ async function loadDict() {
     loaded = true;
     document.getElementById('loadMsg').remove();
     showWelcome();
-    // Focus search box
     document.getElementById('searchInput').focus();
   } catch (e) {
     document.getElementById('loadMsg').innerHTML =
@@ -421,28 +547,21 @@ async function loadDict() {
 
 // ─── Welcome screen ───────────────────────────────────
 function showWelcome() {
-  const suggestions = ['su', 'at', 'od', 'el', 'yol', 'sevmək', 'gəlmək', 'qılınc', 'oba', 'yurd', 'torpaq', 'könül'];
   const main = document.getElementById('mainContent');
   main.innerHTML = `
     <div class="welcome">
-      <h2>A rooted treasury of the Turkic language</h2>
-      <p>Bey Hadi's <em>Turuz Sözlügü</em> traces the etymological roots and shared meanings of Turkic words, written in Azerbaijani Latin script.</p>
+      <p>Bey Hadi's Turuz Sözlügü traces the etymological roots and shared meanings of Turkic words.</p>
       <p style="margin-top:8px; font-size:0.88rem; color:var(--muted)">Search by the start of a word, anywhere within it, or within the definition text.</p>
-      <hr class="divider-rule" style="margin:20px auto; max-width:200px">
-      <p style="font-size:0.85rem; color:var(--muted)">Example words:</p>
-      <div class="keycaps">
-        ${suggestions.map(s => `<button class="keycap" onclick="quickSearch('${s}')">${s}</button>`).join('')}
-      </div>
     </div>`;
 }
 
-// ─── Search logic ─────────────────────────────────────
-function getSearchMode() {
-  return document.querySelector('input[name="mode"]:checked').value;
-}
-
+// ─── Helpers ──────────────────────────────────────────
 function normalizeQuery(q) {
   return q.trim().toLowerCase();
+}
+
+function escHtml(s) {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
 
 function highlight(text, query) {
@@ -453,14 +572,63 @@ function highlight(text, query) {
   return escaped.replace(re, m => `<mark>${m}</mark>`);
 }
 
-function escHtml(s) {
-  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+// ─── Definition tokenizer & renderer ─────────────────
+// Splits a raw definition string into:
+//   - etymology symbol tokens (<, >, <>) → styled badges
+//   - line breaks before repeated sense markers ("...). 1. ...") and
+//     before compound/idiom sub-entries ("... -qaynaba: ...")
+// so long, run-on definitions read as separate lines instead of one block.
+function tokenize(raw) {
+  const parts = [];
+  const chunks = raw.split(/(<>|<|>)/);
+  for (let i = 0; i < chunks.length; i++) {
+    const chunk = chunks[i];
+    if (chunk === '') continue;
+    if (i % 2 === 1) {
+      parts.push({ type: 'symbol', value: chunk });
+    } else {
+      const withBreaks = chunk
+        .replace(/([.\)])\s*(\d+\.\s)/g, '$1\u0000$2')
+        .replace(/\s+-([a-zA-ZƏəÖöÜüĞğŞşÇçIıİ])/g, '\u0000-$1');
+      const pieces = withBreaks.split('\u0000');
+      pieces.forEach((p, idx) => {
+        if (idx > 0) parts.push({ type: 'break' });
+        if (p.length > 0) parts.push({ type: 'text', value: p });
+      });
+    }
+  }
+  return parts;
 }
 
+function renderDefinitionHTML(rawText, query, highlightDef) {
+  const parts = tokenize(rawText);
+  const lines = [[]];
+  for (const p of parts) {
+    if (p.type === 'break') lines.push([]);
+    else lines[lines.length - 1].push(p);
+  }
+  return lines.filter(line => line.length > 0).map(line => {
+    let cls = 'def-line';
+    const firstText = line.find(p => p.type === 'text');
+    if (firstText) {
+      if (/^\d+\.\s/.test(firstText.value)) cls += ' sense-line';
+      else if (/^-[^\s:]+:/.test(firstText.value)) cls += ' compound-line';
+    }
+    const html = line.map(p => {
+      if (p.type === 'symbol') {
+        const info = SYM_INFO[p.value] || { cls: 'badge-root', title: '' };
+        return `<span class="sym-badge ${info.cls}" title="${info.title}">${escHtml(p.value)}</span>`;
+      }
+      return highlight(p.value, highlightDef ? query : '');
+    }).join('');
+    return `<div class="${cls}">${html}</div>`;
+  }).join('');
+}
+
+// ─── Search logic ─────────────────────────────────────
 function doSearch(rawQuery, resetDisplay = true) {
   if (!loaded) return;
   const q = normalizeQuery(rawQuery);
-  const mode = getSearchMode();
 
   if (!q) {
     showWelcome();
@@ -470,22 +638,32 @@ function doSearch(rawQuery, resetDisplay = true) {
 
   if (resetDisplay) displayCount = PAGE_SIZE;
 
+  const mode = document.querySelector('input[name="mode"]:checked').value;
+  const entryOnly = document.getElementById('entryOnly').checked;
+
+  const matchHeadword = (h) => {
+    const hl = h.toLowerCase();
+    switch (mode) {
+      case 'starts':   return hl.startsWith(q);
+      case 'ends':     return hl.endsWith(q);
+      case 'exact':    return hl === q;
+      case 'contains': return hl.includes(q);
+      default:         return hl.includes(q);
+    }
+  };
+
   let results;
-  if (mode === 'starts') {
-    results = DICT.filter(e => e.h.toLowerCase().startsWith(q));
-  } else if (mode === 'contains') {
-    results = DICT.filter(e => e.h.toLowerCase().includes(q));
-  } else { // definition
-    results = DICT.filter(e =>
-      e.h.toLowerCase().includes(q) || e.d.toLowerCase().includes(q)
-    );
+  if (entryOnly) {
+    results = DICT.filter(e => matchHeadword(e.h));
+  } else {
+    results = DICT.filter(e => matchHeadword(e.h) || e.d.toLowerCase().includes(q));
   }
 
   currentResults = results;
-  renderResults(q);
+  renderResults(q, entryOnly);
 }
 
-function renderResults(q) {
+function renderResults(q, entryOnly) {
   const main = document.getElementById('mainContent');
   const slice = currentResults.slice(0, displayCount);
   const total = currentResults.length;
@@ -494,7 +672,7 @@ function renderResults(q) {
     main.innerHTML = `
       <div class="welcome">
         <h2 style="color:var(--muted)">No results found</h2>
-        <p>No entries match "${escHtml(q)}". Check the spelling, or try a different search mode.</p>
+        <p>No entries match "${escHtml(q)}". Check the spelling, or try a different search option.</p>
       </div>`;
     document.getElementById('statsBar').textContent = '0 results';
     return;
@@ -507,13 +685,10 @@ function renderResults(q) {
 
   const cards = slice.map(e => {
     const hw = highlight(e.h, q);
-    const defnMode = getSearchMode();
-    const defn = (defnMode === 'definition' || defnMode === 'contains')
-      ? highlight(e.d, q)
-      : escHtml(e.d);
+    const defnHtml = renderDefinitionHTML(e.d, q, !entryOnly);
     return `<div class="entry-card">
       <div class="entry-headword">${hw}</div>
-      <div class="entry-definition">${defn}</div>
+      <div class="entry-definition">${defnHtml}</div>
     </div>`;
   }).join('');
 
@@ -532,16 +707,9 @@ function renderResults(q) {
 function loadMore() {
   displayCount += PAGE_SIZE;
   const q = normalizeQuery(document.getElementById('searchInput').value);
-  renderResults(q);
+  const entryOnly = document.getElementById('entryOnly').checked;
+  renderResults(q, entryOnly);
   window.scrollBy({ top: 300, behavior: 'smooth' });
-}
-
-function quickSearch(word) {
-  const input = document.getElementById('searchInput');
-  input.value = word;
-  document.querySelector('input[name="mode"][value="starts"]').checked = true;
-  doSearch(word);
-  input.focus();
 }
 
 function clearSearch() {
@@ -551,6 +719,21 @@ function clearSearch() {
   showWelcome();
   input.focus();
 }
+
+// ─── Azerbaijani letter helper keys ──────────────────
+document.querySelectorAll('.az-key').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const input = document.getElementById('searchInput');
+    const char = btn.dataset.char;
+    const start = input.selectionStart ?? input.value.length;
+    const end = input.selectionEnd ?? input.value.length;
+    input.value = input.value.slice(0, start) + char + input.value.slice(end);
+    const pos = start + char.length;
+    input.focus();
+    input.setSelectionRange(pos, pos);
+    doSearch(input.value);
+  });
+});
 
 // ─── Event listeners ─────────────────────────────────
 let debounceTimer;
@@ -563,8 +746,8 @@ document.getElementById('searchInput').addEventListener('keydown', e => {
   if (e.key === 'Escape') clearSearch();
 });
 
-document.querySelectorAll('input[name="mode"]').forEach(radio => {
-  radio.addEventListener('change', () => {
+document.querySelectorAll('input[name="mode"], #entryOnly').forEach(el => {
+  el.addEventListener('change', () => {
     const q = document.getElementById('searchInput').value;
     if (q.trim()) doSearch(q);
   });
